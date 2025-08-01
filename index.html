@@ -1,1 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JECA One-Month Preparation Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables for Dark Mode */
+        :root {
+            --primary-color: #6A8DFA; /* A vibrant, yet calming blue for main highlights */
+            --secondary-color: #8C9BB4; /* Muted grey-blue for subtle text and week headers */
+            --accent-color: #7ED957; /* Vibrant green for Day 30 (Rest & Relax) */
+            --warning-color: #FFB347; /* Warm orange for Mock Tests and revisions */
+            --info-color: #4CAF9D; /* Soft teal for Final Polish */
+            --background-color: #1A1A2E; /* Deep, dark blue-grey background */
+            --card-background: #252540; /* Slightly lighter dark blue-grey for cards */
+            --text-color: #E0E0E0; /* Soft white/light grey for general text */
+            --heading-color: #6A8DFA; /* Primary color for headings */
+            --border-color: #3A3A50; /* Subtle dark grey for borders */
+            --shadow-color: rgba(0,0,0,0.6); /* Darker, more diffused shadows */
+            --header-text-color: #E0E0E0; /* Header text color */
+            --week-header-text-color: #E0E0E0; /* Week header text color */
+            --hover-transform: translateY(-5px);
+            --hover-shadow: 0 10px 20px var(--shadow-color); /* Enhanced hover shadow */
+            --transition-speed: 0.3s ease;
+        }
 
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: var(--primary-color);
+            color: var(--header-text-color);
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+        }
+
+        header h1 {
+            font-family: var(--header-font-family);
+            font-size: 2.8rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .general-strategy {
+            background-color: var(--card-background);
+            border-radius: 12px;
+            box-shadow: 0 6px 12px var(--shadow-color);
+            padding: 30px;
+            margin-bottom: 40px;
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+        
+        .general-strategy h2 {
+            color: var(--heading-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        
+        .strategy-list {
+            list-style-type: none; /* Remove default bullet */
+            padding-left: 0;
+        }
+        
+        .strategy-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .strategy-list li::before {
+            content: '•'; /* Custom bullet */
+            color: var(--primary-color);
+            font-size: 1.5em;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .week-section {
+            margin-bottom: 50px;
+        }
+
+        .week-header {
+            text-align: center;
+            background-color: var(--secondary-color);
+            color: var(--week-header-text-color);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            transition: background-color var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .week-header h2 {
+            font-size: 2.2rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .week-header p {
+            font-size: 1.1rem;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .day-card {
+            background-color: var(--card-background);
+            border-left: 6px solid var(--primary-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed), border-color var(--transition-speed), background-color var(--transition-speed);
+            cursor: pointer; /* Indicate interactivity */
+        }
+        
+        .day-card:hover {
+            transform: var(--hover-transform);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            transition: border-color var(--transition-speed);
+        }
+
+        .day-header h3 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--heading-color);
+            font-weight: 600;
+            transition: color var(--transition-speed);
+        }
+
+        .day-header span {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+            font-weight: 400;
+            transition: color var(--transition-speed);
+        }
+
+        .day-toggle-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .day-card.collapsed .day-toggle-icon {
+            transform: rotate(-90deg);
+        }
+
+        .schedule-content {
+            max-height: 500px; /* Arbitrary large value */
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+            opacity: 1;
+        }
+
+        .day-card.collapsed .schedule-content {
+            max-height: 0;
+            opacity: 0;
+        }
+
+        .schedule-item {
+            display: flex;
+            margin-bottom: 15px;
+            align-items: flex-start;
+        }
+
+        .time-slot {
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 120px;
+            flex-shrink: 0;
+            font-size: 1rem;
+            transition: color var(--transition-speed);
+        }
+
+        .activity {
+            flex-grow: 1;
+            padding-left: 15px;
+            border-left: 2px solid var(--border-color);
+            margin-left: 15px;
+            line-height: 1.5;
+            transition: border-color var(--transition-speed);
+        }
+        
+        /* Specific styling for special days */
+        .day-7, .day-14, .day-21, .day-26, .day-28 { border-left-color: var(--warning-color); }
+        .day-7 .time-slot, .day-14 .time-slot, .day-21 .time-slot, .day-26 .time-slot, .day-28 .time-slot { color: var(--warning-color); }
+        .day-7 h3, .day-14 h3, .day-21 h3, .day-26 h3, .day-28 h3 { color: var(--warning-color); }
+
+        .day-29 { border-left-color: var(--info-color); }
+        .day-29 .time-slot { color: var(--info-color); }
+        .day-29 h3 { color: var(--info-color); }
+
+        .day-30 { border-left-color: var(--accent-color); }
+        .day-30 .time-slot { color: var(--accent-color); }
+        .day-30 h3 { color: var(--accent-color); }
+
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            header p { font-size: 1rem; }
+            .general-strategy h2, .week-header h2 { font-size: 1.8rem; }
+            .day-header h3 { font-size: 1.4rem; }
+            .day-header span { font-size: 1rem; }
+            .schedule-item { flex-direction: column; }
+            .time-slot { margin-bottom: 5px; min-width: auto; }
+            .activity { border-left: none; margin-left: 0; padding-left: 0; }
+            .general-strategy, .week-header, .day-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body class="dark-mode"> <!-- Applied dark-mode class directly -->
+
+    <header>
+        <div class="container">
+            <h1>JECA One-Month Preparation Plan</h1>
+            <p>A structured day-by-day timetable for comprehensive study.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="general-strategy">
+            <h2>General Strategy for the Month</h2>
+            <ul class="strategy-list">
+                <li><strong>Consistency is Key:</strong> Stick to the schedule as much as possible. 7-8 hours of focused study daily is required.</li>
+                <li><strong>Prioritize:</strong> The plan is structured to build from fundamentals to advanced topics. Don't skip the basics. C, Data Structures, OS, and DBMS are often the most heavily weighted topics.</li>
+                <li><strong>Active Recall:</strong> For evening revisions, don't just re-read. Actively solve problems, take quizzes (from platforms like GeeksforGeeks, or topic-wise tests from any mock series), and try to explain concepts to yourself.</li>
+                <li><strong>Stay Healthy:</strong> Get 7-8 hours of sleep. Take short breaks. Don't burn out.</li>
+            </ul>
+        </div>
+        
+        <!-- Week 1 -->
+        <div class="week-section">
+            <div class="week-header">
+                <h2>Week 1: The Foundation - C, C++, and Basic Data Structures</h2>
+                <p>Focus: Building a rock-solid programming foundation.</p>
+            </div>
+            
+            <div class="day-card" data-day="1">
+                <div class="day-header">
+                    <h3>Day 1</h3>
+                    <span>Introduction to C</span>
+                    <span class="day-toggle-icon">&#9660;</span> <!-- Down arrow -->
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C Programming: Variables, Data Types, I/O Operations, Operators, and Expressions.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Practice basic C programs. Start with basic Unix commands: `ls`, `pwd`, `cd`, `man`, `cal`, `echo`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revision & Quiz on today's C topics.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="2">
+                <div class="day-header">
+                    <h3>Day 2</h3>
+                    <span>C Control Flow & Functions</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C Control Flow statements (if, if-else, switch, loops). Introduction to Functions.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Write C programs using loops and functions. Practice Unix commands: `cp`, `mv`, `rm`, `touch`, `mkdir`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Day 1. Take a quiz on C Control Flow and Functions.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="day-card" data-day="3">
+                <div class="day-header">
+                    <h3>Day 3</h3>
+                    <span>C Pointers and Arrays</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Arrays (1D, 2D), Pointers, relationship between arrays and pointers, String Handling basics.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Solve pointer and array-based problems. Practice Unix: `cat`, `head`, `tail`, `wc`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Crucial Revision. Pointers are vital. Solve at least 10-15 pointer-based MCQs. Revise Day 2.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="4">
+                <div class="day-header">
+                    <h3>Day 4</h3>
+                    <span>Advanced C & Introduction to C++</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C: Structures, Unions, File Handling, Pre-Processor Directives.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Introduction to C++: OOP concepts, `cout`, `cin`, Class, Objects, and basic structure of a C++ program.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Quiz on C Structures, Unions, and Files. Revise C++ basics.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="5">
+                <div class="day-header">
+                    <h3>Day 5</h3>
+                    <span>Core C++ Concepts</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C++: Constructors (Default, Parameterized, Copy), Destructors, Function Overloading, Scope of variables.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Write C++ programs creating classes and constructors. Practice Unix: `grep`, `find`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise C Pointers. Quiz on C++ Constructors and Function Overloading.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="6">
+                <div class="day-header">
+                    <h3>Day 6</h3>
+                    <span>Advanced C++ & Data Structures Intro</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C++: Operator Overloading, `this` pointer, Static Members, `const` member functions.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Data Structures: Introduction to Searching (Linear, Binary) and Sorting (Bubble, Selection, Insertion). Analyze their time complexities.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Quiz on C++ Operator Overloading. Practice searching & sorting problems.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="day-card day-7" data-day="7">
+                <div class="day-header">
+                    <h3>Day 7</h3>
+                    <span>Weekly Revision & Mock Test 1</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Thoroughly revise all topics of Week 1. Focus on weak areas.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Take a sectional mock test covering C, C++, and basic Unix.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Analyze the mock test. Understand your mistakes. Relax.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Week 2 -->
+        <div class="week-section">
+            <div class="week-header">
+                <h2>Week 2: Core Data Structures & Advanced C++</h2>
+                <p>Focus: Mastering data structures and object-oriented programming.</p>
+            </div>
+            
+            <div class="day-card" data-day="8">
+                <div class="day-header">
+                    <h3>Day 8</h3>
+                    <span>Stacks and Queues</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Data Structures: Stack (LIFO) and Queue (FIFO). Array and Linked List implementations. Applications.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Implement Stack and Queue in C/C++. Practice Unix: `chmod`, `chown`, `chgrp`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise C++ OOP. Quiz on Stack and Queue operations.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="9">
+                <div class="day-header">
+                    <h3>Day 9</h3>
+                    <span>Linked Lists</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Data Structures: Linked Lists (Singly, Doubly, Circular). Operations: insertion, deletion, traversal.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Solve various problems on Linked Lists. Introduction to vi editor in Unix (basic commands).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Stacks & Queues. Quiz on Linked Lists.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="10">
+                <div class="day-header">
+                    <h3>Day 10</h3>
+                    <span>Trees</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Data Structures: Trees (Binary Tree, Binary Search Tree). Tree Traversals.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Implement a BST and its operations (search, insert, delete). Practice Unix `sort`, `diff`, `comm`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Linked Lists. Quiz on Tree terminology and traversals.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="11">
+                <div class="day-header">
+                    <h3>Day 11</h3>
+                    <span>Graphs</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Data Structures: Graphs (Adjacency Matrix & List). Traversals: BFS and DFS.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Implement BFS and DFS. Unix: Shell basics, wildcards (`*`, `?`).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Trees. Quiz on Graph representations and traversals.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="12">
+                <div class="day-header">
+                    <h3>Day 12</h3>
+                    <span>C++ Inheritance and Polymorphism</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C++: Inheritance (all types), Polymorphism, Virtual Functions, Abstract Base Classes.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Write programs demonstrating inheritance and runtime polymorphism. Unix: Shell Scripting basics.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise core C++. Quiz on Inheritance and Polymorphism.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="13">
+                <div class="day-header">
+                    <h3>Day 13</h3>
+                    <span>C++ Templates & Friendship</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">C++: Class Templates, Function Templates, Template Specialization, Friendship.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Practice creating generic functions/classes with templates. Unix `cut`, `paste`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise previous C++ topics. Quiz on Templates and Friends.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-14" data-day="14">
+                <div class="day-header">
+                    <h3>Day 14</h3>
+                    <span>Weekly Revision & Mock Test 2</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Revise all Data Structures and advanced C++ topics.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Take a sectional mock test on Data Structures and C++.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Analyze the mock test results. Go over all mistakes.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Week 3 -->
+        <div class="week-section">
+            <div class="week-header">
+                <h2>Week 3: Core CS Subjects - OS, DBMS, Networks</h2>
+                <p>Focus: Understanding the theoretical backbone of computer science.</p>
+            </div>
+            
+            <div class="day-card" data-day="15">
+                <div class="day-header">
+                    <h3>Day 15</h3>
+                    <span>Operating Systems - Processes & Scheduling</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">OS: Introduction, Process concept, Process States, Threads, CPU Scheduling algorithms (FCFS, SJF, Priority, Round Robin).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Solve numerical problems on CPU scheduling. Unix: Process commands (`ps`, `top`, `kill`, `nice`).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Data Structures. Quiz on OS Process concepts.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="day-card" data-day="16">
+                <div class="day-header">
+                    <h3>Day 16</h3>
+                    <span>OS - Synchronization & Deadlock</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">OS: Synchronization problems, Semaphores, Mutexes, Deadlock (conditions, prevention, avoidance).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Solve problems on Deadlock and Synchronization. Unix: `time`, `sleep`, `env`, `PATH`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise CPU Scheduling. Quiz on Synchronization & Deadlock.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="17">
+                <div class="day-header">
+                    <h3>Day 17</h3>
+                    <span>Computer Architecture & OS Memory Management</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Intro to Computers: Bus structure, Basic I/O, Interrupts, DMA, RAM, ROM, Pipeline. OS: Memory Management.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Read about Virtual Memory. Unix `du`, `file`, `whereis`, `which`.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Quiz on Computer Architecture and Memory Management.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="18">
+                <div class="day-header">
+                    <h3>Day 18</h3>
+                    <span>DBMS Introduction</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">DBMS: Introduction, ER Diagram, Relational Model (Keys, Constraints), Relational Algebra.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Practice drawing ER diagrams and writing Relational Algebra queries.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise OS concepts. Quiz on DBMS basics and ER model.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="19">
+                <div class="day-header">
+                    <h3>Day 19</h3>
+                    <span>SQL</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">DBMS: SQL (DDL, DML, Joins, Subqueries, Aggregations).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Practice writing SQL queries. This is very important.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Relational Algebra. Take a long quiz on SQL queries.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="20">
+                <div class="day-header">
+                    <h3>Day 20</h3>
+                    <span>DBMS - Normalization & Transactions</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">DBMS: Functional Dependencies, Normalization (1NF, 2NF, 3NF, BCNF), Transactions (ACID properties).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Solve problems on finding keys and normalizing tables.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise SQL. Quiz on Normalization.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="day-card day-21" data-day="21">
+                <div class="day-header">
+                    <h3>Day 21</h3>
+                    <span>Computer Networks</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">CN: Concepts, OSI & TCP/IP models, Transmission technologies, Routing Algorithm concepts.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Compare OSI and TCP/IP. Understand the function of each layer.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Weekly Revision 3: Revise OS and DBMS thoroughly.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+        <hr>
+
+        <!-- Week 4 -->
+        <div class="week-section">
+            <div class="week-header">
+                <h2>Week 4: Advanced Topics & Full-Scale Revision</h2>
+                <p>Focus: Covering remaining topics and transitioning into full exam mode.</p>
+            </div>
+            
+            <div class="day-card" data-day="22">
+                <div class="day-header">
+                    <h3>Day 22</h3>
+                    <span>Network Protocols & SE</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">CN: IP, UDP & TCP protocols, IPv4 vs IPv6. Software Engineering: Intro, Process Models (Waterfall, Agile).</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Compare TCP vs UDP. Read about requirement engineering.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Quiz on Computer Networks. Revise DBMS.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="23">
+                <div class="day-header">
+                    <h3>Day 23</h3>
+                    <span>Machine Learning Basics</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">ML: Basic concepts of Classification (Decision Tree, SVM), Clustering. Understand the high-level idea.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Read about Artificial Neural Networks and Bayesian Learning concepts.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Revise Computer Networks. Quiz on Software Engineering and ML concepts.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card" data-day="24">
+                <div class="day-header">
+                    <h3>Day 24</h3>
+                    <span>Command Line & Final Topics</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Command Line Arguments in C. Review any missed small topics from the entire syllabus.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Go through all Unix commands and shell scripting basics one last time.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Quick revision of the entire C and C++ syllabus.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-26" data-day="25">
+                <div class="day-header">
+                    <h3>Day 25</h3>
+                    <span>Full Syllabus Revision Day 1</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">All Day</div>
+                        <div class="activity">Revise the most important subjects: Data Structures and Operating Systems. Go through all your notes and solve marked problems again.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-26" data-day="26">
+                <div class="day-header">
+                    <h3>Day 26</h3>
+                    <span>Full-Length Mock Test 3</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Take a full-length mock test.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Rest of Day</div>
+                        <div class="activity">Analyze the test in detail. This is more important than taking the test. Check every question (correct, incorrect, unattempted). Identify your weak areas.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-26" data-day="27">
+                <div class="day-header">
+                    <h3>Day 27</h3>
+                    <span>Targeted Revision</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">All Day</div>
+                        <div class="activity">Focus exclusively on the weak areas you identified from yesterday's mock test. If you were slow, practice timed sections. If you got concepts wrong, re-read the theory.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-28" data-day="28">
+                <div class="day-header">
+                    <h3>Day 28</h3>
+                    <span>Full-Length Mock Test 4</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">Morning</div>
+                        <div class="activity">Take your final full-length mock test.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Afternoon</div>
+                        <div class="activity">Analyze the test. Note improvements and any remaining problem areas.</div>
+                    </div>
+                    <div class="schedule-item">
+                        <div class="time-slot">Evening</div>
+                        <div class="activity">Quick revision of formulas and important definitions from all subjects.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-29" data-day="29">
+                <div class="day-header">
+                    <h3>Day 29</h3>
+                    <span>Final Polish</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">All Day</div>
+                        <div class="activity">Do not learn anything new. Quickly browse through your short notes for all subjects. Revise key formulas, commands, and concepts. Stay calm and confident.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="day-card day-30" data-day="30">
+                <div class="day-header">
+                    <h3>Day 30</h3>
+                    <span>Rest and Relax</span>
+                    <span class="day-toggle-icon">&#9660;</span>
+                </div>
+                <div class="schedule-content">
+                    <div class="schedule-item">
+                        <div class="time-slot">All Day</div>
+                        <div class="activity">Relax. Do not study heavily. Eat light, get your exam admit card and ID ready, and get a full night's sleep. Your brain needs to be fresh for the exam.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Collapsible Day Cards
+            document.querySelectorAll('.day-card').forEach(card => {
+                const dayHeader = card.querySelector('.day-header');
+                // The scheduleContent is always present, so no need to check for its existence
+                // const scheduleContent = card.querySelector('.schedule-content');
+
+                // Initially collapse all cards except for Day 1
+                if (card.dataset.day !== '1') {
+                    card.classList.add('collapsed');
+                }
+
+                dayHeader.addEventListener('click', () => {
+                    card.classList.toggle('collapsed');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
